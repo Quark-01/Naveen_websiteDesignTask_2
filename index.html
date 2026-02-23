@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Java Buzz — Artisan Coffee Shop</title>
+  <meta name="description" content="Java Buzz is a modern artisan coffee shop serving handcrafted espresso drinks, specialty brews, and fresh pastries. Visit us or order online today." />
+  <meta name="keywords" content="coffee shop, artisan coffee, espresso, latte, Java Buzz, specialty coffee, online order, cafe" />
+  <meta name="author" content="Java Buzz Coffee" />
+  <meta property="og:title" content="Java Buzz — Artisan Coffee Shop" />
+  <meta property="og:description" content="Modern artisan coffee. Handcrafted with love." />
+  <meta property="og:type" content="website" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-icon">☕</span>
+        <span>Java Buzz</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#location">Location</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#order" class="nav-cta">Order Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">Freshly Brewed Since 2018</p>
+      <h1 class="hero-title">Where Every<br><em>Sip</em> Tells a Story</h1>
+      <p class="hero-sub">Handcrafted espresso, single-origin beans, and a warm atmosphere — all waiting for you at Java Buzz.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-primary">Order Online</a>
+        <a href="#menu" class="btn btn-outline">View Menu</a>
+      </div>
+    </div>
+    <div class="hero-images">
+      <div class="hero-img-card hi1">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80" alt="Latte art" />
+      </div>
+      <div class="hero-img-card hi2">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt="Coffee beans" />
+      </div>
+      <div class="hero-img-card hi3">
+        <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=400&q=80" alt="Pour over coffee" />
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- FEATURES STRIP -->
+  <section class="features-strip">
+    <div class="feature-item">
+      <span class="fi-icon">🌱</span>
+      <div>
+        <strong>Ethically Sourced</strong>
+        <p>Direct-trade beans from 12 countries</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">⚡</span>
+      <div>
+        <strong>Fast Pickup</strong>
+        <p>Ready in under 5 minutes</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">🏆</span>
+      <div>
+        <strong>Award-Winning</strong>
+        <p>Best Coffee Shop 2023 & 2024</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <span class="fi-icon">📱</span>
+      <div>
+        <strong>Online Orders</strong>
+        <p>Order ahead, skip the line</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Our Offerings</p>
+        <h2 class="section-title">The Menu</h2>
+        <p class="section-sub">From classic espresso to seasonal specials — something for every palate.</p>
+      </div>
+      <div class="menu-tabs">
+        <button class="menu-tab active" data-cat="espresso">Espresso</button>
+        <button class="menu-tab" data-cat="cold">Cold Drinks</button>
+        <button class="menu-tab" data-cat="food">Food</button>
+        <button class="menu-tab" data-cat="seasonal">Seasonal</button>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="section section-dark" id="order">
+    <div class="container">
+      <div class="section-header light">
+        <p class="section-label">Quick Order</p>
+        <h2 class="section-title">Order Online</h2>
+        <p class="section-sub">Choose your favorites and we'll have it ready for pickup.</p>
+      </div>
+      <div class="order-layout">
+        <div class="order-form-wrap">
+          <form class="order-form" id="orderForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" placeholder="+1 234 567 890" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Select Items</label>
+              <div class="order-items" id="orderItems"></div>
+            </div>
+            <div class="form-group">
+              <label>Special Instructions</label>
+              <textarea placeholder="Any allergies, preferences, or special requests..."></textarea>
+            </div>
+            <div class="order-summary" id="orderSummary">
+              <span>Total: <strong id="orderTotal">$0.00</strong></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Place Order →</button>
+          </form>
+          <div class="order-success" id="orderSuccess" style="display:none">
+            <div class="success-icon">✓</div>
+            <h3>Order Placed!</h3>
+            <p>We'll have your order ready in about <strong>5–10 minutes</strong>. Thank you!</p>
+            <button class="btn btn-outline" onclick="resetOrder()">Place Another Order</button>
+          </div>
+        </div>
+        <div class="order-highlights">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=500&q=80" alt="Barista" class="order-img" />
+          <div class="order-badge">
+            <span class="ob-num">5★</span>
+            <span class="ob-text">Rated by 2,400+ happy customers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section class="section" id="location">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Find Us</p>
+        <h2 class="section-title">Our Location</h2>
+      </div>
+      <div class="location-layout">
+        <div class="location-info">
+          <div class="info-card">
+            <span class="info-icon">📍</span>
+            <div>
+              <strong>Address</strong>
+              <p>123 Brew Street, Coffee District<br>New York, NY 10001</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">🕐</span>
+            <div>
+              <strong>Hours</strong>
+              <p>Mon–Fri: 7:00 AM – 9:00 PM<br>Sat–Sun: 8:00 AM – 10:00 PM</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">🚗</span>
+            <div>
+              <strong>Parking</strong>
+              <p>Free street parking on Brew St.<br>Paid garage on 5th Ave (2-min walk)</p>
+            </div>
+          </div>
+          <div class="info-card">
+            <span class="info-icon">🚇</span>
+            <div>
+              <strong>Transit</strong>
+              <p>Subway: Line A, C, E — 34th St Station<br>Bus: M7, M11 — stop right outside</p>
+            </div>
+          </div>
+          <a href="https://www.google.com/maps" target="_blank" class="btn btn-primary" style="margin-top:1rem">Get Directions →</a>
+        </div>
+        <div class="map-container">
+          <div id="map"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section class="section section-cream" id="blog">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-label">Latest from Java Buzz</p>
+        <h2 class="section-title">The Blog</h2>
+        <p class="section-sub">Stories, tips, and updates from our coffee community.</p>
+      </div>
+      <div class="blog-filter">
+        <button class="blog-filter-btn active" data-filter="all">All</button>
+        <button class="blog-filter-btn" data-filter="tips">Tips</button>
+        <button class="blog-filter-btn" data-filter="news">News</button>
+        <button class="blog-filter-btn" data-filter="recipes">Recipes</button>
+        <button class="blog-filter-btn" data-filter="culture">Culture</button>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+      <!-- Blog Modal -->
+      <div class="blog-modal" id="blogModal">
+        <div class="blog-modal-content">
+          <button class="modal-close" id="modalClose">✕</button>
+          <div id="modalBody"></div>
+          <div class="modal-share">
+            <strong>Share this post:</strong>
+            <button onclick="sharePost('twitter')" class="share-btn twitter">𝕏 Twitter</button>
+            <button onclick="sharePost('facebook')" class="share-btn facebook">Facebook</button>
+            <button onclick="sharePost('copy')" class="share-btn copy">📋 Copy Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="nav-logo">
+            <span class="logo-icon">☕</span>
+            <span>Java Buzz</span>
+          </a>
+          <p>Crafting exceptional coffee experiences since 2018. Come for the coffee, stay for the community.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram">📸</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+            <a href="#" aria-label="Facebook">👤</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#order">Order Online</a></li>
+            <li><a href="#location">Location</a></li>
+            <li><a href="#blog">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <ul>
+            <li>📞 (212) 555-0193</li>
+            <li>✉️ hello@javabuzz.com</li>
+            <li>📍 123 Brew Street, NY</li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h4>Newsletter</h4>
+          <p>Get weekly specials and coffee tips in your inbox.</p>
+          <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input type="email" placeholder="your@email.com" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Java Buzz Coffee. All rights reserved.</p>
+        <p>Made with ☕ and passion</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
