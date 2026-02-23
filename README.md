@@ -3,7 +3,7 @@
 A modern, fully responsive coffee shop website built for the **Developer Super League 2026** competition.
 
 ## 🔗 Repository Link
-> **[https://github.com//Quark-01/Naveen_websiteDesignTask_2/]([https://github.com/yourusername/java-buzz](https://github.com/Quark-01/Naveen_websiteDesignTask_2))**
+> **[https://github.com//Quark-01/Naveen_websiteDesignTask_2/](https://github.com/Quark-01/Naveen_websiteDesignTask_2)**
 
 ## 🌟 Features
 
